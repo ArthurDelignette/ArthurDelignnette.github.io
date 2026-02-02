@@ -52,9 +52,9 @@ layout: null
         .btn-oui {
             width: 100px;
             height: 90px;
-            background: linear-gradient(135deg, #ff6b9d, #ff1493);
+            background: #FA33F4;
             color: white;
-            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+            box-shadow: 0 4px 15px rgba(250, 51, 244, 0.5);
             clip-path: polygon(50% 0%, 84% 12%, 100% 42%, 75% 100%, 50% 85%, 25% 100%, 0% 42%, 16% 12%);
             display: flex;
             align-items: center;
@@ -67,13 +67,52 @@ layout: null
             color: #fff;
             border-radius: 12px;
         }
+        .heart-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1000;
+        }
+        .heart-drop {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear forwards;
+            opacity: 0.9;
+        }
+        @keyframes fall {
+            to { transform: translateY(calc(100vh + 100px)) rotate(360deg); }
+        }
     </style>
 </head>
 <body>
+    <div class="heart-rain" id="heartRain"></div>
     <h1>Veux tu être ma Valentine ?</h1>
     <div class="buttons">
-        <button class="btn btn-oui">Oui</button>
+        <button class="btn btn-oui" id="btnOui">Oui</button>
         <button class="btn btn-non">Non</button>
     </div>
+    <script>
+        document.getElementById('btnOui').addEventListener('click', function() {
+            const rain = document.getElementById('heartRain');
+            const hearts = ['♥', '❤', '💕', '💗'];
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'heart-drop';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (16 + Math.random() * 24) + 'px';
+                heart.style.color = ['#ff1493', '#ff69b4', '#FA33F4', '#ff6b9d'][Math.floor(Math.random() * 4)];
+                rain.appendChild(heart);
+                setTimeout(() => heart.remove(), 8000);
+            }
+        });
+    </script>
 </body>
 </html>

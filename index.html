@@ -38,34 +38,36 @@ layout: null
             justify-content: center;
         }
         .btn {
-            padding: 1rem 2rem;
+            width: 80px;
+            height: 80px;
+            padding: 0;
             font-size: 1.25rem;
             font-weight: 600;
             border: none;
+            border-radius: 50%;
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
         }
         .btn:hover {
             transform: scale(1.05);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
         .btn-oui {
-            width: 100px;
-            height: 90px;
             background: #FA33F4;
             color: white;
             box-shadow: 0 4px 15px rgba(250, 51, 244, 0.5);
-            clip-path: polygon(50% 0%, 84% 12%, 100% 42%, 75% 100%, 50% 85%, 25% 100%, 0% 42%, 16% 12%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-            padding: 0;
         }
         .btn-non {
             background: #9e9e9e;
             color: #fff;
-            border-radius: 12px;
+        }
+        .btn-non.hiding {
+            opacity: 0;
+            transform: scale(0);
+            pointer-events: none;
         }
         .heart-rain {
             position: fixed;
@@ -94,9 +96,33 @@ layout: null
     <h1>Veux tu être ma Valentine ?</h1>
     <div class="buttons">
         <button class="btn btn-oui" id="btnOui">Oui</button>
-        <button class="btn btn-non">Non</button>
+        <button class="btn btn-non" id="btnNon">Non</button>
     </div>
     <script>
+        function playBuzzerError() {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            const playBeep = (freq, duration, delay) => {
+                setTimeout(() => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.type = 'square';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration);
+                    osc.start(ctx.currentTime);
+                    osc.stop(ctx.currentTime + duration);
+                }, delay);
+            };
+            playBeep(200, 0.08, 0);
+            playBeep(150, 0.08, 100);
+            playBeep(120, 0.15, 200);
+        }
+        document.getElementById('btnNon').addEventListener('click', function() {
+            this.classList.add('hiding');
+            playBuzzerError();
+        });
         document.getElementById('btnOui').addEventListener('click', function() {
             const rain = document.getElementById('heartRain');
             const hearts = ['♥', '❤', '💕', '💗'];

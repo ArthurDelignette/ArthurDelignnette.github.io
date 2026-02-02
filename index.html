@@ -1,9 +1,12 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arthur Delignnette</title>
+    <title>Veux tu être ma Valentine ?</title>
     <style>
         * {
             margin: 0;
@@ -13,21 +16,64 @@
         body {
             min-height: 100vh;
             display: flex;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            gap: 2rem;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 25%, #ff1493 50%, #db7093 75%, #ffc0cb 100%);
             font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 2rem;
         }
         h1 {
-            font-size: clamp(3rem, 12vw, 8rem);
-            font-weight: 700;
+            font-size: clamp(1.5rem, 5vw, 3rem);
+            font-weight: 600;
             color: #fff;
-            text-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
-            letter-spacing: 0.02em;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .btn-oui {
+            width: 100px;
+            height: 90px;
+            background: linear-gradient(135deg, #ff6b9d, #ff1493);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 20, 147, 0.4);
+            clip-path: polygon(50% 0%, 84% 12%, 100% 42%, 75% 100%, 50% 85%, 25% 100%, 0% 42%, 16% 12%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            padding: 0;
+        }
+        .btn-non {
+            background: #9e9e9e;
+            color: #fff;
+            border-radius: 12px;
         }
     </style>
 </head>
 <body>
-    <h1>Arthur Delignnette</h1>
+    <h1>Veux tu être ma Valentine ?</h1>
+    <div class="buttons">
+        <button class="btn btn-oui">Oui</button>
+        <button class="btn btn-non">Non</button>
+    </div>
 </body>
 </html>
